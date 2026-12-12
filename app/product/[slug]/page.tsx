@@ -14,7 +14,7 @@ const productUrl = `${siteUrl}/product/solitaire-ring`;
 const productDescription = "Explore The Solitaire, an oval lab-grown diamond engagement ring with a fine pavé band. View the setting, metal options and ring-size guide.";
 
 const solitaireMetadata: Metadata = {
-  title: "The Solitaire Oval Lab-Grown Diamond Ring | Lab Grant Diamond",
+  title: "The Solitaire Oval Lab-Grown Diamond Ring | SALÉN",
   description: productDescription,
   alternates: { canonical: productUrl },
   openGraph: {
@@ -22,7 +22,7 @@ const solitaireMetadata: Metadata = {
     siteName: brandName,
     locale: "en_AE",
     url: productUrl,
-    title: "The Solitaire Oval Lab-Grown Diamond Ring | Lab Grant Diamond",
+    title: "The Solitaire Oval Lab-Grown Diamond Ring | SALÉN",
     description: productDescription,
     images: [{ url: "/media/solitaire.webp", width: 730, height: 690, alt: "The Solitaire lab-grown diamond engagement ring" }],
   },
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   if (slug === "solitaire-ring") return solitaireMetadata;
   const product = await getCatalogProduct(slug).catch(() => null);
-  return product ? { title: `${product.name} | Lab Grant Diamond`, description: product.description, alternates: { canonical: `/product/${slug}` }, openGraph: { images: [product.image_url] } } : { title: "Ring not found", robots: { index: false } };
+  return product ? { title: `${product.name} | SALÉN`, description: product.description, alternates: { canonical: `/product/${slug}` }, openGraph: { images: [product.image_url] } } : { title: "Ring not found", robots: { index: false } };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     if (!product) notFound();
     const url = `${siteUrl}/product/${product.slug}`;
     const schema = { "@context": "https://schema.org", "@type": "Product", name: product.name, description: product.description, image: [new URL(product.image_url, siteUrl).href], brand: { "@type": "Brand", name: brandName }, url };
-    return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} /><EditorialShell><div className="catalog-public catalog-product"><div className="wrap"><a className="catalog-back" href={`/collections/${product.collection_slug}`}>← {product.collection_name?.toUpperCase()}</a><div className="catalog-product-grid"><div className="catalog-product-image"><Image src={product.image_url} alt={product.name} width={1100} height={1100} priority unoptimized={product.image_url.startsWith("https://")} /></div><div className="catalog-product-copy"><p className="eyebrow">{product.collection_name?.toUpperCase()} · LAB GRANT DIAMOND</p><h1>{product.name}</h1><p className="catalog-product-price">{product.price_aed ? `AED ${product.price_aed.toLocaleString("en-AE")}` : "Price on request"}</p><p className="catalog-product-description">{product.description}</p><a className="catalog-product-cta" href="/contact#book">ENQUIRE ABOUT THIS RING ↗</a><p className="catalog-product-note">Talk to us about details and availability before making a decision.</p></div></div></div></div></EditorialShell></>;
+    return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} /><EditorialShell><div className="catalog-public catalog-product"><div className="wrap"><a className="catalog-back" href={`/collections/${product.collection_slug}`}>← {product.collection_name?.toUpperCase()}</a><div className="catalog-product-grid"><div className="catalog-product-image"><Image src={product.image_url} alt={product.name} width={1100} height={1100} priority unoptimized={product.image_url.startsWith("https://")} /></div><div className="catalog-product-copy"><p className="eyebrow">{product.collection_name?.toUpperCase()} · SALÉN</p><h1>{product.name}</h1><p className="catalog-product-price">{product.price_aed ? `AED ${product.price_aed.toLocaleString("en-AE")}` : "Price on request"}</p><p className="catalog-product-description">{product.description}</p><a className="catalog-product-cta" href="/contact#book">ENQUIRE ABOUT THIS RING ↗</a><p className="catalog-product-note">Talk to us about details and availability before making a decision.</p></div></div></div></div></EditorialShell></>;
   }
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema).replace(/</g, "\\u003c") }} />
