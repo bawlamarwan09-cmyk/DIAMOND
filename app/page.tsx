@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import DiamondExperience from "./diamond-experience";
 import { brandName, siteUrl } from "./site-config";
+
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/" } };
 
 const homeSchema = {
   "@context": "https://schema.org",
