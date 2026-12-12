@@ -29,5 +29,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pages.push(...products.map(item => ({ url: `${siteUrl}/product/${item.slug}` })));
     pages.push(...posts.map(item => ({ url: `${siteUrl}/blog/${item.slug}`, lastModified: new Date(item.updated_at) })));
   } catch (error) { console.error("Could not load catalogue sitemap", error); }
-  return pages;
+  return [...new Map(pages.map(page => [page.url, page])).values()];
 }
