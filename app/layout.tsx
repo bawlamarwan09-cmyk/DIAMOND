@@ -4,16 +4,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Lab-Grown Diamond Engagement Rings UAE | Lab Grant Diamond",
-  description: "Explore Lab Grant Diamond's bridal collection in the UAE: lab-grown diamond engagement rings, wedding band inspiration and a guide to diamond cuts.",
+  title: "Lab-Grown Diamond Engagement Rings UAE | SALÉN",
+  description: "Explore SALÉN's bridal collection in the UAE: lab-grown diamond engagement rings, wedding band inspiration and a guide to diamond cuts.",
   applicationName: brandName,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: brandName,
     locale: "en_AE",
-    url: "/",
-    title: "Lab-Grown Diamond Engagement Rings UAE | Lab Grant Diamond",
+    title: "Lab-Grown Diamond Engagement Rings UAE | SALÉN",
     description: "Explore lab-grown diamond engagement rings, wedding band inspiration and the moments that make them yours.",
     images: [{ url: "/media/wedding-hero.webp", width: 1440, height: 810, alt: "A bride wearing her engagement ring beside her partner" }],
   },
