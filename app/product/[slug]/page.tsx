@@ -62,7 +62,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   if (slug === "solitaire-ring") return solitaireMetadata;
   const product = await getCatalogProduct(slug).catch(() => null);
-  return product ? { title: `${product.name} | SALÉN`, description: product.description, alternates: { canonical: `/product/${slug}` }, openGraph: { images: [product.image_url] } } : { title: "Ring not found", robots: { index: false } };
+  if (!product) return { title: "Ring not found", robots: { index: false } };
+  const title = `${product.name} | ${brandName}`;
+  const url = `${siteUrl}/product/${product.slug}`;
+  const image = new URL(product.image_url, siteUrl).href;
+  return {
+    title,
+    description: product.description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website", siteName: brandName, locale: "en_AE", url,
+      title, description: product.description,
+      images: [{ url: image, alt: product.name }],
+    },
+    twitter: { card: "summary_large_image", title, description: product.description, images: [image] },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
