@@ -85,7 +85,17 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     const product = await getCatalogProduct(slug).catch(() => null);
     if (!product) notFound();
     const url = `${siteUrl}/product/${product.slug}`;
-    const schema = { "@context": "https://schema.org", "@type": "Product", name: product.name, description: product.description, image: [new URL(product.image_url, siteUrl).href], brand: { "@type": "Brand", name: brandName }, url };
+    const schema = {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Product", "@id": `${url}#product`, name: product.name, description: product.description, image: [new URL(product.image_url, siteUrl).href], brand: { "@type": "Brand", name: brandName }, url },
+        { "@type": "BreadcrumbList", itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: product.collection_name, item: `${siteUrl}/collections/${product.collection_slug}` },
+          { "@type": "ListItem", position: 3, name: product.name, item: url },
+        ] },
+      ],
+    };
     return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} /><EditorialShell><div className="catalog-public catalog-product"><div className="wrap"><a className="catalog-back" href={`/collections/${product.collection_slug}`}>← {product.collection_name?.toUpperCase()}</a><div className="catalog-product-grid"><div className="catalog-product-image"><Image src={product.image_url} alt={product.name} width={1100} height={1100} priority unoptimized={product.image_url.startsWith("https://")} /></div><div className="catalog-product-copy"><p className="eyebrow">{product.collection_name?.toUpperCase()} · SALÉN</p><h1>{product.name}</h1><p className="catalog-product-price">{product.price_aed ? `AED ${product.price_aed.toLocaleString("en-AE")}` : "Price on request"}</p><p className="catalog-product-description">{product.description}</p><a className="catalog-product-cta" href="/contact#book">ENQUIRE ABOUT THIS RING ↗</a><p className="catalog-product-note">Talk to us about details and availability before making a decision.</p></div></div></div></div></EditorialShell></>;
   }
   return <>
